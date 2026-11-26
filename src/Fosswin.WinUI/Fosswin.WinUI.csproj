@@ -9,7 +9,10 @@
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
     <WindowsPackageType>None</WindowsPackageType>
-    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- Framework-dependent for plain builds; release.yml publishes with
+         -r win-x64 --self-contained -p:WindowsAppSDKSelfContained=true so the
+         shipped zip needs no Windows App Runtime installed. -->
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
     <PlatformTarget>x64</PlatformTarget>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <Nullable>enable</Nullable>
