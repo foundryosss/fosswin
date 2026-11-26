@@ -63,7 +63,7 @@ namespace Fosswin.Wpf
 
         private void RenderHome()
         {
-            Content.Children.Clear();
+            ContentPanel.Children.Clear();
             var hero = _items.FirstOrDefault();
             if (hero != null)
             {
@@ -82,19 +82,19 @@ namespace Fosswin.Wpf
                 hb.Click += (_, _) => OpenDetail(hero.Id);
                 hs.Children.Add(hb);
                 heroPanel.Child = hs;
-                Content.Children.Add(heroPanel);
+                ContentPanel.Children.Add(heroPanel);
             }
-            Content.Children.Add(new TextBlock { Text = "Top free alternatives to paid software", FontSize = 18, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 12) });
+            ContentPanel.Children.Add(new TextBlock { Text = "Top free alternatives to paid software", FontSize = 18, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 12) });
             RenderCards(_items);
         }
 
         private void RenderGrid(List<PackageItem> items, string title)
         {
-            Content.Children.Clear();
-            Content.Children.Add(new TextBlock { Text = title, FontSize = 22, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 14) });
+            ContentPanel.Children.Clear();
+            ContentPanel.Children.Add(new TextBlock { Text = title, FontSize = 22, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 14) });
             if (items.Count == 0)
             {
-                Content.Children.Add(new TextBlock { Text = "No packages found.", Opacity = 0.6 });
+                ContentPanel.Children.Add(new TextBlock { Text = "No packages found.", Opacity = 0.6 });
                 return;
             }
             RenderCards(items);
@@ -136,17 +136,17 @@ namespace Fosswin.Wpf
                 card.MouseLeftButtonUp += (_, _) => OpenDetail(p.Id);
                 wrap.Children.Add(card);
             }
-            Content.Children.Add(wrap);
+            ContentPanel.Children.Add(wrap);
         }
 
         private void OpenDetail(string id)
         {
             var p = _items.FirstOrDefault(x => x.Id == id);
             if (p == null) return;
-            Content.Children.Clear();
+            ContentPanel.Children.Clear();
             var back = new Button { Content = "‹ Back", BorderThickness = new Thickness(0), Background = Brushes.Transparent, Foreground = (SolidColorBrush)FindResource("AccentBrush"), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 14) };
             back.Click += (_, _) => RenderHome();
-            Content.Children.Add(back);
+            ContentPanel.Children.Add(back);
 
             var head = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
             var tile = new Border { Width = 96, Height = 96, CornerRadius = new CornerRadius(18), Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(p.BrandColor)) };
@@ -159,7 +159,7 @@ namespace Fosswin.Wpf
             col.Children.Add(new TextBlock { Text = p.Name, FontSize = 26, FontWeight = FontWeights.SemiBold });
             col.Children.Add(new TextBlock { Text = $"{p.Repo}  ·  {p.License}  ·  {p.Category}  ·  {(p.Tag.Length > 0 ? "version " + p.Tag : "latest release")}", FontSize = 13, Opacity = 0.75, Margin = new Thickness(0, 4, 0, 0) });
             head.Children.Add(col);
-            Content.Children.Add(head);
+            ContentPanel.Children.Add(head);
 
             var actions = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 16, 0, 8) };
             var btn = new Button { Style = (Style)FindResource("GetButton") };
@@ -194,22 +194,22 @@ namespace Fosswin.Wpf
             };
             actions.Children.Add(btn);
             actions.Children.Add(progress);
-            Content.Children.Add(actions);
-            Content.Children.Add(log);
+            ContentPanel.Children.Add(actions);
+            ContentPanel.Children.Add(log);
 
-            Content.Children.Add(new TextBlock { Text = "Replaces paid software: " + p.ReplacesText, FontSize = 13, Margin = new Thickness(0, 6, 0, 14) });
-            Content.Children.Add(new TextBlock { Text = "About", FontSize = 15, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
-            Content.Children.Add(new TextBlock { Text = p.Summary, FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 14) });
+            ContentPanel.Children.Add(new TextBlock { Text = "Replaces paid software: " + p.ReplacesText, FontSize = 13, Margin = new Thickness(0, 6, 0, 14) });
+            ContentPanel.Children.Add(new TextBlock { Text = "About", FontSize = 15, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
+            ContentPanel.Children.Add(new TextBlock { Text = p.Summary, FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 14) });
             if (!string.IsNullOrEmpty(p.OgUrl))
             {
-                Content.Children.Add(new TextBlock { Text = "Screenshot (GitHub)", FontSize = 15, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
+                ContentPanel.Children.Add(new TextBlock { Text = "Screenshot (GitHub)", FontSize = 15, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
                 try
                 {
-                    Content.Children.Add(new Image { Source = new BitmapImage(new Uri(p.OgUrl)), Height = 160, Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 14) });
+                    ContentPanel.Children.Add(new Image { Source = new BitmapImage(new Uri(p.OgUrl)), Height = 160, Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 14) });
                 }
                 catch { }
             }
-            Content.Children.Add(new TextBlock
+            ContentPanel.Children.Add(new TextBlock
             {
                 Text = $"Publisher: {p.Repo}\nInstall type: {p.InstallType}\nVerification: SHA-256 {p.Checksum}",
                 FontSize = 12, Opacity = 0.8, TextWrapping = TextWrapping.Wrap,

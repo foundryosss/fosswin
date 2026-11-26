@@ -46,7 +46,7 @@
 
             <!-- content -->
             <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
-                <StackPanel x:Name="Content" Margin="20"/>
+                <StackPanel x:Name="ContentPanel" Margin="20"/>
             </ScrollViewer>
         </Grid>
     </Grid>

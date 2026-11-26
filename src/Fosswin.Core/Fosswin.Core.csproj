@@ -8,6 +8,8 @@
     <AssemblyName>Fosswin.Core</AssemblyName>
     <RootNamespace>Fosswin.Core</RootNamespace>
     <Description>Engine for fosswin: resolve official GitHub release assets, verify SHA-256, install on Windows.</Description>
+    <!-- Registry APIs are guarded by RuntimeInfo.IsWindows at runtime -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
