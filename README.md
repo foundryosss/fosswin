@@ -17,6 +17,21 @@ peazip         PeaZip                 replaces: WinRAR, WinZip, Bandizip
 C:\> python fosswin.py install 7zip
 ```
 
+## Native Windows apps (C#) and per-OS releases
+
+A full C# port lives in [`src/`](src/) — same verified engine, same catalog:
+
+- **WinUI 3 store app** (`src/Fosswin.WinUI`) for **Windows 10 (1809+) and Windows 11** — Fluent NavigationView, card grid, GitHub avatar tiles, detail pages with screenshots, one-click verified installs
+- **WPF store app on .NET Framework 4.8** (`src/Fosswin.Wpf`) for **Windows 7 SP1 / 8 / 8.1 / 10** (install [.NET 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48) on Win7/8)
+- **C# console CLI** (`src/Fosswin.Cli`, net8.0 + net48) with the same commands as the Python CLI
+
+Prebuilt artifacts for every Windows version are attached to each
+[GitHub Release](https://github.com/foundryosss/fosswin/releases) (built by
+`.github/workflows/release.yml` on `v*` tags) — see [docs/RELEASES.md](docs/RELEASES.md)
+for the pick-your-Windows matrix. Build from source on Windows with
+`dotnet build src/Fosswin.sln -c Release`; C# tests:
+`dotnet run --project src/Fosswin.Core.Tests -c Release`.
+
 ## fosswin store — the GUI (Microsoft Store style)
 
 ```

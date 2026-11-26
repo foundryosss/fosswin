@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -v
+      - run: python fosswin.py doctor
+
+  dotnet-build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore src/Fosswin.sln
+      - name: Build all (Core net8.0/netstandard2.0/net48, CLI, WinUI3, WPF)
+        run: dotnet build src/Fosswin.sln -c Release --no-restore
+      - name: Run Fosswin.Core tests
+        run: dotnet run --project src/Fosswin.Core.Tests -c Release --no-build
+      - name: CLI smoke
+        run: |
+          $exe = "src/Fosswin.Cli/bin/Release/net8.0/fosswin.exe"
+          & $exe list
+          & $exe search winrar
+          & $exe info rufus
+          & $exe doctor
+
+  store-api-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest tests.test_store -v

@@ -6,3 +6,7 @@ dist/
 .venv/
 .pytest_cache/
 *.part
+# .NET
+bin/
+obj/
+artifacts/

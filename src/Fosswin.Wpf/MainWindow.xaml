@@ -1,0 +1,53 @@
+<Window x:Class="Fosswin.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="fosswin store — free open-source alternatives to paid software"
+        Width="1100" Height="700" Background="#F3F3F3" FontFamily="Segoe UI">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- top bar -->
+        <Border Grid.Row="0" Background="#F9F9F9CC" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <Grid Margin="16,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="30" Height="30" CornerRadius="7" Background="{StaticResource AccentBrush}">
+                        <TextBlock Text="f" Foreground="White" FontSize="18" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="fosswin" FontSize="16" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="store" FontSize="10" Margin="2,6,0,0" Opacity="0.6" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBox x:Name="SearchBox" Width="380" Height="30" VerticalAlignment="Center"
+                         HorizontalAlignment="Center" Padding="10,0,10,0" VerticalContentAlignment="Center"
+                         TextChanged="OnSearch" ToolTip="Search — try &quot;winrar&quot; or &quot;photoshop&quot;…"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="210"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- left nav -->
+            <Border Grid.Column="0" Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0">
+                <StackPanel Margin="8">
+                    <Button x:Name="NavHome" Content="🏠  Home" Click="OnNav" Tag="home" Style="{StaticResource NavButton}"/>
+                    <Button x:Name="NavAll" Content="▦  All apps" Click="OnNav" Tag="all" Style="{StaticResource NavButton}"/>
+                    <TextBlock Text="CATEGORIES" FontSize="10" FontWeight="Bold" Opacity="0.55" Margin="10,14,0,4"/>
+                    <ItemsControl x:Name="CatList"/>
+                    <TextBlock Text="LIBRARY" FontSize="10" FontWeight="Bold" Opacity="0.55" Margin="10,14,0,4"/>
+                    <Button Content="⬇  Installed" Click="OnNav" Tag="installed" Style="{StaticResource NavButton}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- content -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="Content" Margin="20"/>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

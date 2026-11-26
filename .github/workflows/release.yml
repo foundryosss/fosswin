@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest   # Windows 11 runner; artifacts target Win11/10/8/7
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Python CLI packaged as a standalone exe (Windows 10/11)
+      - name: Build fosswin.exe (Python, PyInstaller)
+        run: |
+          python -m pip install pyinstaller
+          pyinstaller --onefile --name fosswin fosswin.py
+          New-Item -ItemType Directory -Force dist/release | Out-Null
+          Compress-Archive -Path dist/fosswin.exe -DestinationPath dist/release/fosswin-py311-win10-11-x64.zip
+
+      # C# CLI: self-contained for Win10/11, framework-dependent for Win7/8/10
+      - name: Build Fosswin.Cli (C#)
+        run: |
+          dotnet publish src/Fosswin.Cli/Fosswin.Cli.csproj -c Release -f net8.0 -r win-x64 --self-contained true -o artifacts/cli-net8
+          dotnet publish src/Fosswin.Cli/Fosswin.Cli.csproj -c Release -f net48 -o artifacts/cli-net48
+          Compress-Archive -Path artifacts/cli-net8/* -DestinationPath dist/release/fosswin-cli-win10-11-x64.zip
+          Compress-Archive -Path artifacts/cli-net48/* -DestinationPath dist/release/fosswin-cli-net48-win7-8-10.zip
+
+      # WPF store (net48) for Windows 7/8/10
+      - name: Build Fosswin.Wpf store (net48)
+        run: |
+          dotnet publish src/Fosswin.Wpf/Fosswin.Wpf.csproj -c Release -f net48 -o artifacts/wpf-net48
+          Compress-Archive -Path artifacts/wpf-net48/* -DestinationPath dist/release/fosswin-store-wpf-net48-win7-8-10.zip
+
+      # WinUI 3 store (unpackaged, self-contained) for Windows 10 1809+ / 11
+      - name: Build Fosswin.WinUI store (WinUI 3)
+        run: |
+          dotnet publish src/Fosswin.WinUI/Fosswin.WinUI.csproj -c Release -r win-x64 --self-contained true -o artifacts/winui
+          Compress-Archive -Path artifacts/winui/* -DestinationPath dist/release/fosswin-store-winui3-win10-11-x64.zip
+
+      - name: List artifacts
+        run: Get-ChildItem dist/release
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/release/*.zip
+          generate_release_notes: true
+          body: |
+            ## fosswin — free open-source alternatives to paid Windows software
+
+            Pick the build for your Windows version:
+
+            | Artifact | Windows |
+            |---|---|
+            | `fosswin-store-winui3-win10-11-x64.zip` | Windows 10 (1809+) / 11 — WinUI 3 store GUI |
+            | `fosswin-cli-win10-11-x64.zip` | Windows 10 / 11 — C# CLI (self-contained) |
+            | `fosswin-py311-win10-11-x64.zip` | Windows 10 / 11 — Python CLI as fosswin.exe |
+            | `fosswin-store-wpf-net48-win7-8-10.zip` | Windows 7 SP1 / 8 / 8.1 / 10 — WPF store GUI (.NET 4.8 required) |
+            | `fosswin-cli-net48-win7-8-10.zip` | Windows 7 SP1 / 8 / 8.1 / 10 — C# CLI (.NET 4.8 required) |
+
+            All downloads are official GitHub release assets of the upstream
+            projects and are SHA-256 verified before anything runs.
