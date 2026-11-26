@@ -27,6 +27,7 @@
 
   <ItemGroup>
     <None Include="..\..\fosswin\catalog\*.json" Link="catalog\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\*.png" />
   </ItemGroup>
 
 </Project>
