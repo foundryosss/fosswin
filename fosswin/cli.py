@@ -41,6 +41,12 @@ def build_parser() -> argparse.ArgumentParser:
     up.add_argument("ids", nargs="*")
     sub.add_parser("installed", help="list installed packages")
     sub.add_parser("doctor", help="show environment and catalog health")
+    st = sub.add_parser("store", help="launch the fosswin store web UI (Microsoft Store-style, loopback only)")
+    st.add_argument("--host", default="127.0.0.1", help="bind host (default: 127.0.0.1)")
+    st.add_argument("--port", type=int, default=8734, help="bind port (default: 8734)")
+    st.add_argument("--no-browser", action="store_true", help="do not open the browser automatically")
+    st.add_argument("--allow-public", action="store_true",
+                    help="allow binding a non-loopback host (not recommended)")
     return p
 
 
@@ -72,6 +78,11 @@ def main(argv: list | None = None) -> int:
             return core.cmd_installed(opts)
         if args.command == "doctor":
             return core.cmd_doctor(opts)
+        if args.command == "store":
+            from .store.server import serve
+            serve(host=args.host, port=args.port, opts=opts,
+                  open_browser=not args.no_browser, allow_public=args.allow_public)
+            return 0
     except FosswinError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

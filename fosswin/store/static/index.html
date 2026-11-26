@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fosswin store — free open-source alternatives to paid software</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230078D4'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Segoe UI'>f</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#0078D4"/><text x="50" y="70" font-size="56" text-anchor="middle" fill="#fff" font-family="Segoe UI">f</text></svg>
+    <div class="brand-text"><strong>fosswin</strong><span>store</span></div>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+    <input id="search" type="search" placeholder="Search free alternatives — try &quot;winrar&quot; or &quot;photoshop&quot;…" autocomplete="off">
+  </div>
+  <button id="themeToggle" class="icon-btn" title="Toggle dark theme">
+    <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav">
+    <button class="nav-item active" data-nav="home">
+      <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg><span>Home</span>
+    </button>
+    <button class="nav-item" data-nav="all">
+      <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>All apps</span>
+    </button>
+    <div class="nav-section">Categories</div>
+    <div id="cats"></div>
+    <div class="nav-section">Library</div>
+    <button class="nav-item" data-nav="installed">
+      <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v8.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a1 1 0 0 1 1-1z"/></svg><span>Installed</span>
+    </button>
+  </nav>
+  <main class="main" id="main">
+    <section id="home-view"></section>
+    <section id="grid-view" hidden>
+      <h1 id="grid-title" class="view-title"></h1>
+      <div id="grid" class="grid"></div>
+    </section>
+    <section id="detail-view" hidden></section>
+  </main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

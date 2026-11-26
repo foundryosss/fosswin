@@ -26,7 +26,8 @@ dependencies = []
 fosswin = "fosswin.cli:main"
 
 [tool.setuptools]
-packages = ["fosswin"]
+packages = ["fosswin", "fosswin.store"]
 
 [tool.setuptools.package-data]
 fosswin = ["catalog/*.json"]
+"fosswin.store" = ["static/*"]

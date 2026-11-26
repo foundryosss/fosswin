@@ -17,6 +17,29 @@ peazip         PeaZip                 replaces: WinRAR, WinZip, Bandizip
 C:\> python fosswin.py install 7zip
 ```
 
+## fosswin store — the GUI (Microsoft Store style)
+
+```
+C:\> python fosswin.py store
+fosswin store running at http://127.0.0.1:8734/ (loopback only)
+```
+
+Opens a local web UI designed like the Microsoft Store (Fluent design:
+acrylic top bar, navigation rail, card grid, dark/light theme):
+
+- **Home** with a featured-alternative hero banner and per-category shelves
+- **Search** that also matches the paid app you want to replace (`winrar`, `photoshop`, `ccleaner`…)
+- **App cards** with the project's GitHub avatar tile, license, and a *Free / ✓ Installed* badge
+- **Detail pages** with screenshots (GitHub OpenGraph images), "replaces paid software" chips,
+  license, source repo, and the SHA-256 verification status of the installer
+- **One-click Get/Uninstall** with a Fluent progress bar and live install log —
+  installs run through the exact same verified pipeline as the CLI
+- **Installed** library view
+
+The server binds to `127.0.0.1` only (it refuses non-loopback hosts unless you
+explicitly pass `--allow-public`), so it is never exposed to the network.
+Options: `--port`, `--host`, `--no-browser`.
+
 ## What's in the catalog
 
 | Paid software you can drop | Free open-source replacement (installed by fosswin) |
@@ -122,6 +145,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the catalog format in
 ```
 python -m unittest discover -s tests -v     # test suite (offline, stdlib only)
 python fosswin.py doctor
+python fosswin.py store --no-browser        # try the store UI locally
 ```
 
 ## License
