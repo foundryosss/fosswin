@@ -64,11 +64,11 @@ public class PackageItem
         return Brands[h % Brands.Length];
     }
 
-    private static Microsoft.UI.Color ParseColor(string hex)
+    private static Windows.UI.Color ParseColor(string hex)
     {
         hex = (hex ?? "#0078D4").TrimStart('#');
         if (hex.Length == 6) hex = "FF" + hex;
-        return Microsoft.UI.Color.FromArgb(
+        return Windows.UI.Color.FromArgb(
             Convert.ToByte(hex.Substring(0, 2), 16),
             Convert.ToByte(hex.Substring(2, 2), 16),
             Convert.ToByte(hex.Substring(4, 2), 16),
@@ -81,7 +81,7 @@ public class StoreViewModel
     public ObservableCollection<PackageItem> Packages { get; } = new();
     public ObservableCollection<string> Categories { get; } = new();
     public Microsoft.UI.Xaml.Media.Brush HeroBrush { get; private set; } =
-        new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.DodgerBlue);
+        new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Colors.DodgerBlue);
     public PackageItem Hero { get; private set; } = new();
     private Dictionary<string, Entry> _entries = new();
 

@@ -76,11 +76,11 @@ public sealed partial class DetailView : Page
     private void OnBack(object sender, RoutedEventArgs e) =>
         ((MainWindow)App.Window).ContentFrame.Navigate(typeof(HomeView));
 
-    private static Microsoft.UI.Color ParseColor(string hex)
+    private static Windows.UI.Color ParseColor(string hex)
     {
         hex = (hex ?? "#0078D4").TrimStart('#');
         if (hex.Length == 6) hex = "FF" + hex;
-        return Microsoft.UI.Color.FromArgb(
+        return Windows.UI.Color.FromArgb(
             Convert.ToByte(hex.Substring(0, 2), 16), Convert.ToByte(hex.Substring(2, 2), 16),
             Convert.ToByte(hex.Substring(4, 2), 16), Convert.ToByte(hex.Substring(6, 2), 16));
     }
