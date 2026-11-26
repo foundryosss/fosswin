@@ -29,7 +29,7 @@
             </NavigationViewItem>
         </NavigationView.MenuItems>
         <NavigationView.Content>
-            <Frame x:Name="ContentFrame"/>
+            <Frame x:Name="ContentFrame" x:FieldModifier="public"/>
         </NavigationView.Content>
     </NavigationView>
 </Window>

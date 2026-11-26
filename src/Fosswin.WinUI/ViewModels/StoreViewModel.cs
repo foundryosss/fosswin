@@ -64,7 +64,7 @@ public class PackageItem
         return Brands[h % Brands.Length];
     }
 
-    private static Windows.UI.Color ParseColor(string hex)
+    public static Windows.UI.Color ParseColor(string hex)
     {
         hex = (hex ?? "#0078D4").TrimStart('#');
         if (hex.Length == 6) hex = "FF" + hex;
@@ -81,7 +81,7 @@ public class StoreViewModel
     public ObservableCollection<PackageItem> Packages { get; } = new();
     public ObservableCollection<string> Categories { get; } = new();
     public Microsoft.UI.Xaml.Media.Brush HeroBrush { get; private set; } =
-        new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Colors.DodgerBlue);
+        new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.DodgerBlue);
     public PackageItem Hero { get; private set; } = new();
     private Dictionary<string, Entry> _entries = new();
 
@@ -100,7 +100,7 @@ public class StoreViewModel
             if (Packages.Count > 0)
             {
                 Hero = Packages[new Random().Next(Packages.Count)];
-                HeroBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(ParseColor(Hero.BrandColor));
+                HeroBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(PackageItem.ParseColor(Hero.BrandColor));
             }
         });
         App.Window?.RefreshCategories();

@@ -16,17 +16,17 @@ public sealed partial class AllAppsView : Page
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
-        var items = e.Parameter switch
+        var param = e.Parameter as string;
+        var items = param switch
         {
             null => Vm.Filter(),
-            string s when s.StartsWith("search:") => Vm.Filter(query: s.Substring(7)),
-            string s => Vm.Filter(category: s),
-            _ => Vm.Filter(),
+            _ when param.StartsWith("search:") => Vm.Filter(query: param.Substring(7)),
+            _ => Vm.Filter(category: param),
         };
         var list = items.ToList();
-        Title.Text = e.Parameter is string s && s.StartsWith("search:")
-            ? $"Results for “{s.Substring(7)}”"
-            : e.Parameter is string cat ? cat : "All apps";
+        Title.Text = param != null && param.StartsWith("search:")
+            ? $"Results for “{param.Substring(7)}”"
+            : param ?? "All apps";
         Grid.ItemsSource = list;
         Empty.Visibility = list.Count == 0
             ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;

@@ -15,7 +15,6 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         ContentFrame.Navigate(typeof(HomeView));
-        Loaded += async (_, _) => await Vm.LoadAsync();
     }
 
     private async void OnNavSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
