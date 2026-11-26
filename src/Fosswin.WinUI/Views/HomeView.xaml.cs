@@ -32,12 +32,12 @@ public sealed partial class HomeView : Page
             ((MainWindow)App.Window).OpenDetail(id);
     }
 
-    private void OnCardSelected(GridView sender, SelectionChangedEventArgs args)
+    private void OnCardSelected(object sender, SelectionChangedEventArgs args)
     {
-        if (sender.SelectedItem is PackageItem p)
+        if (((GridView)sender).SelectedItem is PackageItem p)
         {
             ((MainWindow)App.Window).OpenDetail(p.Id);
-            sender.SelectedIndex = -1;
+            ((GridView)sender).SelectedIndex = -1;
         }
     }
 }

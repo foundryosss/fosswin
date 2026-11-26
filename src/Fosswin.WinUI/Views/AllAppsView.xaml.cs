@@ -32,12 +32,12 @@ public sealed partial class AllAppsView : Page
             ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;
     }
 
-    private void OnSelected(GridView sender, SelectionChangedEventArgs args)
+    private void OnSelected(object sender, SelectionChangedEventArgs args)
     {
-        if (sender.SelectedItem is PackageItem p)
+        if (((GridView)sender).SelectedItem is PackageItem p)
         {
             ((MainWindow)App.Window).OpenDetail(p.Id);
-            sender.SelectedIndex = -1;
+            ((GridView)sender).SelectedIndex = -1;
         }
     }
 }
