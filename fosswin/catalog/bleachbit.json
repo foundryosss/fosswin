@@ -1,0 +1,27 @@
+{
+  "id": "bleachbit",
+  "name": "BleachBit",
+  "summary": "Free system cleaner that frees disk space and protects privacy by shredding junk files.",
+  "replaces": [
+    "CCleaner Professional",
+    "paid system cleaners"
+  ],
+  "category": "system",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://www.bleachbit.org/",
+  "source": {
+    "type": "github-release",
+    "repo": "bleachbit/bleachbit",
+    "tag": null,
+    "assets": {
+      "any": {
+        "pattern": "^BleachBit-[0-9.]+-setup\\.exe$"
+      }
+    },
+    "checksum_asset": ".*sha256sum\\.txt$"
+  },
+  "install": {
+    "type": "exe",
+    "silent_args": "/S"
+  }
+}

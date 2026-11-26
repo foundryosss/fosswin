@@ -1,0 +1,26 @@
+{
+  "id": "ventoy",
+  "name": "Ventoy",
+  "summary": "Bootable-USB solution: copy ISO files to the drive and boot them directly.",
+  "replaces": [
+    "paid bootable-USB creators"
+  ],
+  "category": "utilities",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://www.ventoy.net/",
+  "source": {
+    "type": "github-release",
+    "repo": "ventoy/Ventoy",
+    "tag": null,
+    "assets": {
+      "any": {
+        "pattern": "^ventoy-[0-9.]+-windows\\.zip$"
+      }
+    },
+    "checksum_asset": "sha256.txt"
+  },
+  "install": {
+    "type": "zip"
+  },
+  "notes": "Extract and run Ventoy2Disk.exe from the extracted folder to prepare a USB drive."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "keepassxc",
+  "name": "KeePassXC",
+  "summary": "Offline password manager storing credentials in an encrypted local database.",
+  "replaces": [
+    "1Password",
+    "LastPass Premium",
+    "paid password managers"
+  ],
+  "category": "security",
+  "license": "GPL-2.0-or-later / GPL-3.0-or-later",
+  "homepage": "https://keepassxc.org/",
+  "source": {
+    "type": "github-release",
+    "repo": "keepassxreboot/keepassxc",
+    "tag": "2.8.0",
+    "assets": {
+      "x64": {
+        "pattern": "^KeePassXC-2\\.8\\.0-x64\\.msi$",
+        "sha256": "4f105af5ba780428718c8be5614cf95deceed5cb3b474a9bd624c5df81cec6e5"
+      },
+      "arm64": {
+        "pattern": "^KeePassXC-2\\.8\\.0-ARM64\\.msi$",
+        "sha256": "85eb8f60a7780136b82d672b834822b7047e773d824459acce4f118c4bfde1c1"
+      }
+    }
+  },
+  "install": {
+    "type": "msi"
+  }
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fosswin"
+version = "1.0.0"
+description = "Install open-source software from official GitHub releases on Windows - free alternatives to paid apps, SHA-256 verified."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "fosswin contributors" }]
+keywords = ["windows", "package-manager", "open-source", "foss", "github-releases", "installer"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Installation/Setup",
+]
+dependencies = []
+
+[project.scripts]
+fosswin = "fosswin.cli:main"
+
+[tool.setuptools]
+packages = ["fosswin"]
+
+[tool.setuptools.package-data]
+fosswin = ["catalog/*.json"]

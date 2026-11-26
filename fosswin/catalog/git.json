@@ -1,0 +1,26 @@
+{
+  "id": "git",
+  "name": "Git for Windows",
+  "summary": "Distributed version control system - the standard client for working with GitHub.",
+  "replaces": [
+    "paid version-control clients"
+  ],
+  "category": "development",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://git-scm.com/",
+  "source": {
+    "type": "github-release",
+    "repo": "git-for-windows/git",
+    "tag": "v2.56.1.windows.1",
+    "assets": {
+      "x64": {
+        "pattern": "^Git-2\\.56\\.1-64-bit\\.exe$",
+        "sha256": "c330c72e10b408cc39994bfefdb63542b0d93d21699325c3e0bd874af8a5a559"
+      }
+    }
+  },
+  "install": {
+    "type": "exe",
+    "silent_args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "peazip",
+  "name": "PeaZip",
+  "summary": "Open-source archiver supporting 200+ formats, with encryption and archive conversion.",
+  "replaces": [
+    "WinRAR",
+    "WinZip",
+    "Bandizip"
+  ],
+  "category": "archiving",
+  "license": "LGPL-3.0-or-later",
+  "homepage": "https://peazip.github.io/",
+  "source": {
+    "type": "github-release",
+    "repo": "peazip/PeaZip",
+    "tag": null,
+    "assets": {
+      "x64": {
+        "pattern": "^peazip-[0-9.]+\\.WIN64\\.exe$"
+      },
+      "any": {
+        "pattern": "^peazip-[0-9.]+\\.WIN64\\.exe$"
+      }
+    },
+    "checksum_asset": "SHA256.txt"
+  },
+  "install": {
+    "type": "exe",
+    "silent_args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+  }
+}

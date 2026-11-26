@@ -1,0 +1,28 @@
+{
+  "id": "qbittorrent",
+  "name": "qBittorrent",
+  "summary": "Free, ad-free BitTorrent client with a clean interface and no bundled junk.",
+  "replaces": [
+    "uTorrent Pro",
+    "BitTorrent Premium",
+    "paid torrent clients"
+  ],
+  "category": "downloads",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://www.qbittorrent.org/",
+  "source": {
+    "type": "github-release",
+    "repo": "qbittorrent/qBittorrent",
+    "tag": "release-5.3.1",
+    "assets": {
+      "x64": {
+        "pattern": "^qbittorrent_5\\.3\\.1_x64_setup\\.exe$",
+        "sha256": "836d0f415fdf195cb861a3bc88ac603d2bf4480f78a334d512ad0e458e7c8db5"
+      }
+    }
+  },
+  "install": {
+    "type": "exe",
+    "silent_args": "/S"
+  }
+}

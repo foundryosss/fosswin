@@ -1,0 +1,30 @@
+{
+  "id": "audacity",
+  "name": "Audacity",
+  "summary": "Free multi-track audio editor and recorder for Windows, macOS and Linux.",
+  "replaces": [
+    "Adobe Audition",
+    "GoldWave",
+    "paid audio editors"
+  ],
+  "category": "audio",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://www.audacityteam.org/",
+  "source": {
+    "type": "github-release",
+    "repo": "audacity/audacity",
+    "tag": null,
+    "assets": {
+      "x64": {
+        "pattern": "^audacity-win-[0-9.]+-x86_64\\.msi$"
+      },
+      "arm64": {
+        "pattern": "^audacity-win-[0-9.]+-arm64\\.msi$"
+      }
+    },
+    "checksum_asset": "CHECKSUMS.txt"
+  },
+  "install": {
+    "type": "msi"
+  }
+}

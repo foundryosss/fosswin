@@ -1,0 +1,26 @@
+{
+  "id": "etcher",
+  "name": "balenaEtcher",
+  "summary": "Flash OS images to SD cards and USB drives, safely and easily.",
+  "replaces": [
+    "paid USB flashing tools"
+  ],
+  "category": "utilities",
+  "license": "Apache-2.0",
+  "homepage": "https://etcher.balena.io/",
+  "source": {
+    "type": "github-release",
+    "repo": "balena-io/etcher",
+    "tag": null,
+    "assets": {
+      "x64": {
+        "pattern": "^balenaEtcher-[0-9.]+\\.Setup\\.exe$"
+      }
+    },
+    "checksum_asset": "SHA256SUMS\\.Windows\\.x64\\.txt"
+  },
+  "install": {
+    "type": "exe",
+    "silent_args": "/S"
+  }
+}

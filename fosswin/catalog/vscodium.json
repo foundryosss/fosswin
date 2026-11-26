@@ -1,0 +1,28 @@
+{
+  "id": "vscodium",
+  "name": "VSCodium",
+  "summary": "100% open-source build of VS Code without Microsoft telemetry or branding.",
+  "replaces": [
+    "JetBrains IDEs (paid)",
+    "Sublime Text",
+    "proprietary VS Code"
+  ],
+  "category": "development",
+  "license": "MIT",
+  "homepage": "https://vscodium.com/",
+  "source": {
+    "type": "github-release",
+    "repo": "VSCodium/vscodium",
+    "tag": null,
+    "assets": {
+      "x64": {
+        "pattern": "^VSCodiumSetup-x64-[0-9.]+\\.exe$"
+      }
+    },
+    "checksum_asset": "{asset}.sha256"
+  },
+  "install": {
+    "type": "exe",
+    "silent_args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "yt-dlp",
+  "name": "yt-dlp",
+  "summary": "Command-line tool to download videos from YouTube and 1000+ other sites. Single portable exe.",
+  "replaces": [
+    "Internet Download Manager (IDM)",
+    "paid video downloaders"
+  ],
+  "category": "downloads",
+  "license": "Unlicense",
+  "homepage": "https://github.com/yt-dlp/yt-dlp",
+  "source": {
+    "type": "github-release",
+    "repo": "yt-dlp/yt-dlp",
+    "tag": null,
+    "assets": {
+      "any": {
+        "pattern": "^yt-dlp\\.exe$"
+      }
+    },
+    "checksum_asset": "SHA2-256SUMS"
+  },
+  "install": {
+    "type": "binary"
+  },
+  "notes": "Installed into %LOCALAPPDATA%\\fosswin\\bin which is added to your user PATH."
+}

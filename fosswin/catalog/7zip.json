@@ -1,0 +1,33 @@
+{
+  "id": "7zip",
+  "name": "7-Zip",
+  "summary": "Free file archiver with very high compression and AES-256 encryption for 7z archives.",
+  "replaces": [
+    "WinRAR",
+    "WinZip",
+    "paid archivers"
+  ],
+  "category": "archiving",
+  "license": "LGPL-2.1-or-later (with unRAR restriction)",
+  "homepage": "https://www.7-zip.org/",
+  "source": {
+    "type": "github-release",
+    "repo": "ip7z/7zip",
+    "tag": "26.06",
+    "assets": {
+      "x64": {
+        "pattern": "^7z\\d+-x64\\.exe$",
+        "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec"
+      },
+      "arm64": {
+        "pattern": "^7z\\d+-arm64\\.exe$",
+        "sha256": "036a00d478ef81f4b4b85fb37b0f934d558341f3f51aa7d36d2a26454740e625"
+      }
+    }
+  },
+  "install": {
+    "type": "exe",
+    "silent_args": "/S"
+  },
+  "notes": "Official GitHub mirror of 7-Zip maintained by the author."
+}

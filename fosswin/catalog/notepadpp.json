@@ -1,0 +1,31 @@
+{
+  "id": "notepadpp",
+  "name": "Notepad++",
+  "summary": "Free source-code and text editor with syntax highlighting for 80+ languages.",
+  "replaces": [
+    "Windows Notepad",
+    "Sublime Text",
+    "paid text editors"
+  ],
+  "category": "text-editing",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://notepad-plus-plus.org/",
+  "source": {
+    "type": "github-release",
+    "repo": "notepad-plus-plus/notepad-plus-plus",
+    "tag": null,
+    "assets": {
+      "x64": {
+        "pattern": "^npp\\.[0-9.]+\\.Installer\\.x64\\.exe$"
+      },
+      "arm64": {
+        "pattern": "^npp\\.[0-9.]+\\.Installer\\.arm64\\.exe$"
+      }
+    },
+    "checksum_asset": ".*\\.checksums\\.sha256$"
+  },
+  "install": {
+    "type": "exe",
+    "silent_args": "/S"
+  }
+}
