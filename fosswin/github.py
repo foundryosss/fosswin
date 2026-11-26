@@ -34,8 +34,9 @@ class ResolvedAsset:
     checksum_url: Optional[str] = None
 
 
-def _api_get(url: str, accept: str = "application/vnd.github+json"):
-    token = os.environ.get("GITHUB_TOKEN")
+def _api_get(url: str, accept: str = "application/vnd.github+json", token: str | None = "__unset__") -> object:
+    if token == "__unset__":
+        token = os.environ.get("GITHUB_TOKEN")
     headers = {"User-Agent": UA, "Accept": accept}
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -44,10 +45,18 @@ def _api_get(url: str, accept: str = "application/vnd.github+json"):
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.load(resp)
     except urllib.error.HTTPError as exc:
+        if exc.code == 401 and token:
+            return _api_get(url, accept, token=None)
         if exc.code == 404:
             raise ResolutionError(f"not found on GitHub: {url}") from exc
         if exc.code in (403, 429):
-            hint = " (rate limit hit - set GITHUB_TOKEN for higher limits)" if "rate limit" in str(exc.headers.get("X-RateLimit-Remaining", "")) or exc.code == 429 else ""
+            remaining = exc.headers.get("X-RateLimit-Remaining") if exc.headers else None
+            reset = exc.headers.get("X-RateLimit-Reset") if exc.headers else None
+            if remaining == "0":
+                raise ResolutionError(
+                    f"GitHub API rate limit exceeded for {url} (resets at unix {reset}); "
+                    f"set a valid GITHUB_TOKEN to raise the limit") from exc
+            hint = " (invalid GITHUB_TOKEN? unset it or replace it with a valid one)" if token else ""
             raise ResolutionError(f"GitHub API error {exc.code} for {url}{hint}") from exc
         raise ResolutionError(f"GitHub API error {exc.code} for {url}") from exc
     except urllib.error.URLError as exc:
